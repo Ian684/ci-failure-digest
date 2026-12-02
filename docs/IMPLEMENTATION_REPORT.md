@@ -38,13 +38,13 @@ Environment: Python 3.12.3 on Linux.
 | `python digest.py examples/failed.log --format markdown` | Passed; output follows the specified structure |
 | Parsed JSON comparison against `examples/expected.json` | Passed |
 | `git diff --check` | Passed |
+| GitHub Actions run `46848287145` on fix revision `d3663df` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
 
 The JSON comparison was performed as parsed data, not a whitespace-sensitive
 text comparison. The first remote run passed both Ubuntu jobs but failed both
 Windows jobs in A12: Windows' default stdout encoding could not encode the
 Chinese fixture. `digest.py` was changed to write UTF-8 bytes directly to
-stdout, and all 25 tests pass locally after that fix. A push-triggered run for
-the fix is marked `action_required`; no remote Windows pass is claimed yet.
+stdout. The rerun on revision `d3663df` passed all four matrix jobs.
 
 ## Acceptance mapping
 
@@ -81,7 +81,6 @@ sharing. The tool reads the input file into memory and does not provide CI
 provider integrations, arbitrary-format recognition, root-cause analysis, or
 automatic redaction. Licensing remains the repository owner's decision.
 
-The successful local test suite was run on Linux/Python 3.12.3. The configured
-Windows and Python 3.10/3.13 jobs ran remotely on the initial revision; the
-Windows jobs exposed and motivated the stdout encoding fix. Remote validation
-of that fix remains pending approval/rerun.
+The successful local test suite was run on Linux/Python 3.12.3. The first
+remote run exposed the Windows stdout encoding issue; the rerun after the fix
+passed on both operating systems and both configured Python versions.
