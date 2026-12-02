@@ -150,7 +150,7 @@ class ParseLogTests(unittest.TestCase):
             log_path = Path(directory) / "bom.log"
             log_path.write_bytes(("\ufeffERROR: " + message).encode("utf-8"))
             result = run_cli(str(log_path), "--format", "json")
-        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["failures"][0]["message"], message)
 
     def test_a13_default_markdown_has_required_summary_and_order(self) -> None:

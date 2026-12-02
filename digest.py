@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
     report = render_json(digest) if args.format == "json" else render_markdown(digest)
     if args.output is None:
         try:
-            sys.stdout.write(report)
+            sys.stdout.buffer.write(report.encode("utf-8"))
         except (OSError, UnicodeError) as error:
             print(f"digest.py: cannot write report: {error}", file=sys.stderr)
             return 1

@@ -11,7 +11,8 @@ library.
 ## Changed files
 
 - `digest.py` — parser, renderers, CLI, input/output validation, and alias
-  protection for same paths, symlinks, and hard links.
+  protection for same paths, symlinks, and hard links; stdout is written as
+  UTF-8 bytes to behave consistently on Windows.
 - `tests/test_digest.py` — 25 deterministic unit and subprocess tests.
 - `.github/workflows/ci.yml` — test matrix for Ubuntu/Windows and Python
   3.10/3.13 with `contents: read`.
@@ -31,17 +32,19 @@ Environment: Python 3.12.3 on Linux.
 
 | Command/check | Result |
 |---|---|
-| `python -m unittest discover -s tests -v` | Passed: 25 tests, 0 failures, 0 skips |
+| `python -m unittest discover -s tests -v` | Passed locally: 25 tests, 0 failures, 0 skips |
 | `python -m compileall -q digest.py tests` | Passed |
 | `python digest.py examples/failed.log --format json` | Passed; output matches the supplied example |
 | `python digest.py examples/failed.log --format markdown` | Passed; output follows the specified structure |
 | Parsed JSON comparison against `examples/expected.json` | Passed |
 | `git diff --check` | Passed |
+| GitHub Actions run `46848287145` on fix revision `d3663df` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
 
 The JSON comparison was performed as parsed data, not a whitespace-sensitive
-text comparison. GitHub Actions is configured but has not run remotely; its
-status must be checked after the branch is pushed and the pull request is
-opened. No local acceptance check is blocked.
+text comparison. The first remote run passed both Ubuntu jobs but failed both
+Windows jobs in A12: Windows' default stdout encoding could not encode the
+Chinese fixture. `digest.py` was changed to write UTF-8 bytes directly to
+stdout. The rerun on revision `d3663df` passed all four matrix jobs.
 
 ## Acceptance mapping
 
@@ -78,5 +81,6 @@ sharing. The tool reads the input file into memory and does not provide CI
 provider integrations, arbitrary-format recognition, root-cause analysis, or
 automatic redaction. Licensing remains the repository owner's decision.
 
-The test suite was run locally only on Linux/Python 3.12.3. The configured
-Windows and Python 3.10/3.13 jobs have not yet been executed by remote CI.
+The successful local test suite was run on Linux/Python 3.12.3. The first
+remote run exposed the Windows stdout encoding issue; the rerun after the fix
+passed on both operating systems and both configured Python versions.
