@@ -2,29 +2,34 @@
 
 ## Summary
 
-Implemented the offline CI Failure Digest CLI, parser, JSON and Markdown
+Implemented the offline CI Failure Digest v0.1.0 CLI, parser, JSON and Markdown
 renderers, standard-library acceptance tests, cross-platform GitHub Actions
-workflow, and usage documentation. The supplied specification and example
-fixtures are preserved. Runtime and test code use only the Python standard
-library.
+workflow, and usage documentation. Added the requested MIT license and release
+changelog, and removed the redundant task archive. The supplied specifications
+and golden fixtures are preserved. Runtime and test code use only the Python
+standard library.
 
 ## Changed files
 
 - `digest.py` — parser, renderers, CLI, input/output validation, and alias
   protection for same paths, symlinks, and hard links; stdout is written as
   UTF-8 bytes to behave consistently on Windows.
-- `tests/test_digest.py` — 25 deterministic unit and subprocess tests.
+- `tests/test_digest.py` — 26 deterministic unit and subprocess tests,
+  including a Traditional Chinese UTF-8 CLI round trip.
 - `.github/workflows/ci.yml` — test matrix for Ubuntu/Windows and Python
   3.10/3.13 with `contents: read`.
 - `.gitignore` — Python bytecode/cache ignores.
 - `README.md` — actual CLI usage, schema, errors, supported formats, safety
-  limitations, reproduction, and owner-controlled licensing.
+- `LICENSE` — MIT License with repository owner attribution.
+- `CHANGELOG.md` — v0.1.0 release notes.
 - `docs/IMPLEMENTATION_REPORT.md` — this evidence and acceptance mapping.
+- `ci-failure-digest-copilot-task.zip` — removed as redundant.
 
 The original task inputs and fixtures remain unchanged: `AGENTS.md`,
 `.github/copilot-instructions.md`, `START_HERE.md`, `docs/SPEC.md`,
 `docs/ACCEPTANCE.md`, `examples/failed.log`, and `examples/expected.json`.
-The original task archive is also retained.
+Their contents were compared to the initial project commit. The README was
+updated to document the implemented tool and selected license.
 
 ## Verification performed
 
@@ -32,19 +37,23 @@ Environment: Python 3.12.3 on Linux.
 
 | Command/check | Result |
 |---|---|
-| `python -m unittest discover -s tests -v` | Passed locally: 25 tests, 0 failures, 0 skips |
+| `python -m unittest discover -s tests -v` | Passed locally: 26 tests, 0 failures, 0 skips |
 | `python -m compileall -q digest.py tests` | Passed |
 | `python digest.py examples/failed.log --format json` | Passed; output matches the supplied example |
 | `python digest.py examples/failed.log --format markdown` | Passed; output follows the specified structure |
 | Parsed JSON comparison against `examples/expected.json` | Passed |
-| `git diff --check` | Passed |
-| GitHub Actions run `46848287145` on fix revision `d3663df` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
+| Original specifications and golden fixtures compared against initial commit | Passed; all checked contents unchanged |
+| `git diff --cached --check` | Passed |
+| GitHub Actions run `46851576668` on closeout revision `a11a5d0` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
 
 The JSON comparison was performed as parsed data, not a whitespace-sensitive
 text comparison. The first remote run passed both Ubuntu jobs but failed both
 Windows jobs in A12: Windows' default stdout encoding could not encode the
 Chinese fixture. `digest.py` was changed to write UTF-8 bytes directly to
 stdout. The rerun on revision `d3663df` passed all four matrix jobs.
+The later run on revision `b8318f1` and the closeout run on revision `a11a5d0`
+also passed all four matrix jobs, including the Traditional Chinese round-trip
+test added for v0.1.0.
 
 ## Acceptance mapping
 
@@ -61,7 +70,7 @@ stdout. The rerun on revision `d3663df` passed all four matrix jobs.
 | A09 | `ParseLogTests.test_a09_crlf_blank_lines_and_missing_final_newline` |
 | A10 | `ParseLogTests.test_a10_exit_code_patterns_choose_last_occurrence` |
 | A11 | `ParseLogTests.test_a11_nonzero_ci_exit_is_data_not_cli_failure` |
-| A12 | `ParseLogTests.test_a12_unicode_and_utf8_bom` |
+| A12 | `ParseLogTests.test_a12_unicode_and_utf8_bom`; `ParseLogTests.test_a12_traditional_chinese_unicode_round_trip` |
 | A13 | `ParseLogTests.test_a13_default_markdown_has_required_summary_and_order`; `CliTests.test_a13_cli_defaults_to_markdown` |
 | A14 | `ParseLogTests.test_a14_markdown_special_characters_stay_in_code_block` |
 | A15 | `ParseLogTests.test_a15_empty_markdown_uses_empty_message_and_unknown_exit` |
@@ -79,8 +88,10 @@ Failure detection is heuristic and recognizes only the documented patterns.
 Reports may retain secrets from matching messages; review and redact them before
 sharing. The tool reads the input file into memory and does not provide CI
 provider integrations, arbitrary-format recognition, root-cause analysis, or
-automatic redaction. Licensing remains the repository owner's decision.
+automatic redaction. The project is distributed under the MIT License as
+documented in `LICENSE`.
 
 The successful local test suite was run on Linux/Python 3.12.3. The first
-remote run exposed the Windows stdout encoding issue; the rerun after the fix
-passed on both operating systems and both configured Python versions.
+remote run exposed the Windows stdout encoding issue; subsequent runs after
+the fix, including the v0.1.0 closeout revision, passed on both operating
+systems and both configured Python versions.

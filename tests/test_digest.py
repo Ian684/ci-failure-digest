@@ -153,6 +153,16 @@ class ParseLogTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout)["failures"][0]["message"], message)
 
+    def test_a12_traditional_chinese_unicode_round_trip(self) -> None:
+        message = "設定檔不存在，請確認路徑"
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "traditional-chinese.log"
+            log_path.write_text(f"ERROR: {message}\n", encoding="utf-8")
+            result = run_cli(str(log_path), "--format", "json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["failures"][0]["message"], message)
+
     def test_a13_default_markdown_has_required_summary_and_order(self) -> None:
         report = digest.render_markdown(
             digest.parse_log("ERROR: first\nFAILED second")
