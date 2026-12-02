@@ -1,9 +1,39 @@
+<!-- banner:start -->
+<p align="center"><img src="docs/images/banner.png" alt="ci-failure-digest" width="100%"></p>
+<!-- banner:end -->
+
 # CI Failure Digest
 
 CI Failure Digest is a deterministic, offline Python 3.10+ command-line tool
 that extracts and groups explicitly recognizable failure records from a local
 UTF-8 CI text log. It uses only the Python standard library. Detection is
 heuristic: a report is not proof that a build passed or failed.
+
+<!-- glance:start -->
+## At a glance
+
+![ci-failure-digest terminal demo](docs/images/demo.gif)
+
+### Quick start
+
+```sh
+git clone https://github.com/Ian684/ci-failure-digest.git
+cd ci-failure-digest
+python digest.py examples/failed.log
+python digest.py examples/failed.log --format json
+```
+
+### Architecture
+
+![ci-failure-digest architecture](docs/images/architecture.svg)
+
+### Example results
+
+![Occurrences per unique failure in `examples/failed.log`.](docs/images/results.svg)
+
+*Occurrences per unique failure in `examples/failed.log`. Generated from the tool's own output on the bundled examples.*
+
+<!-- glance:end -->
 
 ## Usage
 

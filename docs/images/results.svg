@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='252' viewBox='0 0 820 252' role='img'>
+<rect width='820' height='252' rx='12' fill='#fcfcfb' stroke='#e6e5e1'/>
+<text x='24.0' y='36.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='19' fill='#0b0b0b' text-anchor='start' font-weight='600'>Occurrences per unique failure</text>
+<text x='24.0' y='58.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='start' font-weight='400'>8 log lines → 4 failure records → 3 unique failures (CI exit code 1)</text>
+<text x='24.0' y='236.0' font-family='Cascadia Mono, Consolas, monospace' font-size='11' fill='#8a8984' text-anchor='start' font-weight='400'>Source: python digest.py examples/failed.log --format json</text>
+<text x='284.0' y='101.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>test_config FAILED</text>
+<line x1='294' y1='86' x2='294' y2='112' stroke='#8a8984'/>
+<path d='M294,89 H430.0 Q434.0,89 434.0,93 V105 Q434.0,109 430.0,109 H294 Z' fill='#2a78d6'><title>test_config FAILED: 1×</title></path>
+<text x='442.0' y='103.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>1×  (line 3)</text>
+<text x='284.0' y='135.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>FileNotFoundError: config.json</text>
+<line x1='294' y1='120' x2='294' y2='146' stroke='#8a8984'/>
+<path d='M294,123 H570.0 Q574.0,123 574.0,127 V139 Q574.0,143 570.0,143 H294 Z' fill='#2a78d6'><title>FileNotFoundError: config.json: 2×</title></path>
+<text x='582.0' y='137.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>2×  (line 4, 5)</text>
+<text x='284.0' y='169.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>tests/test_cli.py::test_help</text>
+<line x1='294' y1='154' x2='294' y2='180' stroke='#8a8984'/>
+<path d='M294,157 H430.0 Q434.0,157 434.0,161 V173 Q434.0,177 430.0,177 H294 Z' fill='#2a78d6'><title>tests/test_cli.py::test_help: 1×</title></path>
+<text x='442.0' y='171.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>1×  (line 6)</text>
+</svg>
