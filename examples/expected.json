@@ -1,0 +1,11 @@
+{
+  "total_lines": 8,
+  "failure_count": 4,
+  "unique_failure_count": 3,
+  "exit_code": 1,
+  "failures": [
+    {"kind": "error", "message": "test_config FAILED", "count": 1, "lines": [3]},
+    {"kind": "error", "message": "FileNotFoundError: config.json", "count": 2, "lines": [4, 5]},
+    {"kind": "failed", "message": "tests/test_cli.py::test_help", "count": 1, "lines": [6]}
+  ]
+}
