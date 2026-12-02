@@ -43,16 +43,17 @@ Environment: Python 3.12.3 on Linux.
 | `python digest.py examples/failed.log --format markdown` | Passed; output follows the specified structure |
 | Parsed JSON comparison against `examples/expected.json` | Passed |
 | Original specifications and golden fixtures compared against initial commit | Passed; all checked contents unchanged |
-| GitHub Actions run `46848621993` on revision `b8318f1` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
+| `git diff --cached --check` | Passed |
+| GitHub Actions run `46851576668` on closeout revision `a11a5d0` | Passed: Ubuntu and Windows on Python 3.10 and 3.13 |
 
 The JSON comparison was performed as parsed data, not a whitespace-sensitive
 text comparison. The first remote run passed both Ubuntu jobs but failed both
 Windows jobs in A12: Windows' default stdout encoding could not encode the
 Chinese fixture. `digest.py` was changed to write UTF-8 bytes directly to
 stdout. The rerun on revision `d3663df` passed all four matrix jobs.
-The later run on revision `b8318f1` also passed all four matrix jobs. The
-closeout's additional Traditional Chinese test was verified locally; its
-cross-platform CI result will be recorded after the closeout PR run completes.
+The later run on revision `b8318f1` and the closeout run on revision `a11a5d0`
+also passed all four matrix jobs, including the Traditional Chinese round-trip
+test added for v0.1.0.
 
 ## Acceptance mapping
 
@@ -91,7 +92,6 @@ automatic redaction. The project is distributed under the MIT License as
 documented in `LICENSE`.
 
 The successful local test suite was run on Linux/Python 3.12.3. The first
-remote run exposed the Windows stdout encoding issue; the rerun after the fix
-passed on both operating systems and both configured Python versions. Final
-closeout verification includes 26 local tests; remote validation for that
-revision is pending.
+remote run exposed the Windows stdout encoding issue; subsequent runs after
+the fix, including the v0.1.0 closeout revision, passed on both operating
+systems and both configured Python versions.
