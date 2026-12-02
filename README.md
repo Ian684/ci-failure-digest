@@ -56,5 +56,9 @@ python digest.py examples/failed.log --format markdown
 ```
 
 GitHub Actions runs the unit tests on Ubuntu and Windows with Python 3.10 and
-3.13. No license has been selected; licensing remains under the repository
-owner's control.
+3.13.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
+Copyright (c) 2026 Ian684.
